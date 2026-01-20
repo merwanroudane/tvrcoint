@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Reference - TVRCoint</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">📈</span>
+                <span class="logo-text">TVRCoint</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#theory">Theory</a></li>
+                <li><a href="index.html#installation">Installation</a></li>
+                <li><a href="index.html#usage">Usage</a></li>
+                <li><a href="api.html" class="active">API</a></li>
+                <li><a href="https://github.com/merwanroudane/tvrcoint" target="_blank">GitHub</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="api-header">
+        <div class="container">
+            <h1>API Reference</h1>
+            <p>Complete function reference for TVRCoint</p>
+        </div>
+    </header>
+
+    <!-- API Content -->
+    <section class="api-section">
+        <div class="container">
+
+            <!-- Table of Contents -->
+            <div class="api-toc">
+                <h3>Contents</h3>
+                <ul>
+                    <li><a href="#bootstrap">BootstrapTVCTest</a></li>
+                    <li><a href="#tvctest">TVCTest</a></li>
+                    <li><a href="#tvvecm">TVVECM</a></li>
+                    <li><a href="#output">Output Functions</a></li>
+                    <li><a href="#simulation">Simulation</a></li>
+                </ul>
+            </div>
+
+            <!-- BootstrapTVCTest -->
+            <div id="bootstrap" class="api-item">
+                <div class="api-item-header">
+                    <h2>BootstrapTVCTest</h2>
+                    <span class="api-badge primary">Main Class</span>
+                </div>
+
+                <p class="api-description">
+                    Bootstrap test for time-varying cointegration. This is the <strong>recommended</strong>
+                    class for testing, as bootstrap provides accurate finite-sample inference.
+                </p>
+
+                <div class="api-method">
+                    <h4>test(Y, r, m, p=1, method='wild', restricted=False, B=399, include_drift=True, seed=None)</h4>
+
+                    <div class="param-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>Y</code></td>
+                                    <td>np.ndarray</td>
+                                    <td>Data matrix of shape (T, k)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>r</code></td>
+                                    <td>int</td>
+                                    <td>Cointegration rank (1 ≤ r < k)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>m</code></td>
+                                    <td>int</td>
+                                    <td>Chebyshev polynomial order (m ≥ 1)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>p</code></td>
+                                    <td>int</td>
+                                    <td>VAR lag order (default: 1)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>method</code></td>
+                                    <td>str</td>
+                                    <td>'wild' (recommended) or 'iid'</td>
+                                </tr>
+                                <tr>
+                                    <td><code>restricted</code></td>
+                                    <td>bool</td>
+                                    <td>Use restricted residuals (default: False)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>B</code></td>
+                                    <td>int</td>
+                                    <td>Number of bootstrap replications (default: 399)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>seed</code></td>
+                                    <td>int</td>
+                                    <td>Random seed for reproducibility</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h5>Returns: BootstrapTVCTestResults</h5>
+                    <div class="param-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Attribute</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>.statistic</code></td>
+                                    <td>float</td>
+                                    <td>LR test statistic</td>
+                                </tr>
+                                <tr>
+                                    <td><code>.pvalue_bootstrap</code></td>
+                                    <td>float</td>
+                                    <td>Bootstrap p-value (use this!)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>.pvalue_asymptotic</code></td>
+                                    <td>float</td>
+                                    <td>Asymptotic χ² p-value</td>
+                                </tr>
+                                <tr>
+                                    <td><code>.critical_values</code></td>
+                                    <td>dict</td>
+                                    <td>CVs at 10%, 5%, 1%</td>
+                                </tr>
+                                <tr>
+                                    <td><code>.summary()</code></td>
+                                    <td>method</td>
+                                    <td>Print formatted summary</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="code-block python">
+                        <pre><code>from tvrcoint import BootstrapTVCTest
+
+test = BootstrapTVCTest()
+results = test.test(Y, r=1, m=5, p=1, method='wild', B=399, seed=42)
+
+print(f"LR statistic: {results.statistic:.4f}")
+print(f"Bootstrap p-value: {results.pvalue_bootstrap:.4f}")
+print(results.summary())</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TVCTest -->
+            <div id="tvctest" class="api-item">
+                <div class="api-item-header">
+                    <h2>TVCTest</h2>
+                    <span class="api-badge secondary">Asymptotic</span>
+                </div>
+
+                <p class="api-description">
+                    LR test with asymptotic χ² distribution. Use for comparison, but prefer
+                    <code>BootstrapTVCTest</code> for inference.
+                </p>
+
+                <div class="api-method">
+                    <h4>test(Y, r, m, p=1, include_drift=True)</h4>
+
+                    <div class="param-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>Y</code></td>
+                                    <td>np.ndarray</td>
+                                    <td>Data matrix (T, k)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>r</code></td>
+                                    <td>int</td>
+                                    <td>Cointegration rank</td>
+                                </tr>
+                                <tr>
+                                    <td><code>m</code></td>
+                                    <td>int</td>
+                                    <td>Chebyshev order</td>
+                                </tr>
+                                <tr>
+                                    <td><code>p</code></td>
+                                    <td>int</td>
+                                    <td>VAR lag order</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h5>Returns: TVCTestResults</h5>
+                    <ul class="returns-list">
+                        <li><code>.statistic</code> - LR test statistic</li>
+                        <li><code>.pvalue</code> - Asymptotic p-value</li>
+                        <li><code>.df</code> - Degrees of freedom (m×k×r)</li>
+                        <li><code>.summary()</code> - Formatted output</li>
+                    </ul>
+
+                    <div class="code-block python">
+                        <pre><code>from tvrcoint import TVCTest
+
+test = TVCTest()
+results = test.test(Y, r=1, m=5, p=1)
+
+print(f"LR = {results.statistic:.4f}, df = {results.df}, p = {results.pvalue:.4f}")</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TVVECM -->
+            <div id="tvvecm" class="api-item">
+                <div class="api-item-header">
+                    <h2>TVVECM</h2>
+                    <span class="api-badge">Estimation</span>
+                </div>
+
+                <p class="api-description">
+                    Time-Varying Vector Error Correction Model estimation.
+                </p>
+
+                <div class="api-method">
+                    <h4>fit(Y, r, m=0, p=1, include_drift=True)</h4>
+
+                    <p>Estimate the TV-VECM model. Set <code>m=0</code> for standard VECM.</p>
+
+                    <h5>Returns: TVVECMResults</h5>
+                    <ul class="returns-list">
+                        <li><code>.alpha</code> - Adjustment matrix (k, r)</li>
+                        <li><code>.beta</code> - Cointegrating vectors (k, r)</li>
+                        <li><code>.xi</code> - Chebyshev coefficients ((m+1)×k, r)</li>
+                        <li><code>.residuals</code> - Model residuals</li>
+                        <li><code>.eigenvalues</code> - Ordered eigenvalues</li>
+                        <li><code>.log_likelihood</code> - Log-likelihood value</li>
+                        <li><code>.beta_t(T)</code> - Reconstruct time-varying β</li>
+                    </ul>
+
+                    <div class="code-block python">
+                        <pre><code>from tvrcoint import TVVECM
+
+model = TVVECM()
+results = model.fit(Y, r=1, m=5, p=2)
+
+print(f"Alpha:\n{results.alpha}")
+print(f"Log-likelihood: {results.log_likelihood:.2f}")
+
+# Get time-varying beta
+beta_t = results.beta_t(T=200)  # Shape (T, k, r)</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Functions -->
+            <div id="output" class="api-item">
+                <div class="api-item-header">
+                    <h2>Output Functions</h2>
+                    <span class="api-badge success">Publication</span>
+                </div>
+
+                <p class="api-description">
+                    Functions for generating publication-ready output.
+                </p>
+
+                <div class="api-method">
+                    <h4>results_to_latex(results)</h4>
+                    <p>Convert test results to LaTeX table format.</p>
+                    <div class="code-block python">
+                        <pre><code>from tvrcoint.output import results_to_latex
+
+latex = results_to_latex(results)
+print(latex)
+
+# Save to file
+with open('table.tex', 'w') as f:
+    f.write(latex)</code></pre>
+                    </div>
+                </div>
+
+                <div class="api-method">
+                    <h4>results_to_markdown(results)</h4>
+                    <p>Convert to Markdown table.</p>
+                </div>
+
+                <div class="api-method">
+                    <h4>results_to_html(results)</h4>
+                    <p>Convert to styled HTML table.</p>
+                </div>
+
+                <div class="api-method">
+                    <h4>format_pvalue(pvalue)</h4>
+                    <p>Format p-value with significance stars (*, **, ***).</p>
+                    <div class="code-block python">
+                        <pre><code>from tvrcoint.output import format_pvalue
+
+print(format_pvalue(0.001))  # '0.0010***'
+print(format_pvalue(0.03))   # '0.0300**'
+print(format_pvalue(0.08))   # '0.0800*'</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulation -->
+            <div id="simulation" class="api-item">
+                <div class="api-item-header">
+                    <h2>Simulation Functions</h2>
+                    <span class="api-badge">Data Generation</span>
+                </div>
+
+                <div class="api-method">
+                    <h4>generate_cointegrated_data(T, k, r, seed=None)</h4>
+                    <p>Generate cointegrated data under H₀ (time-invariant).</p>
+                    <div class="code-block python">
+                        <pre><code>from tvrcoint.simulation import generate_cointegrated_data
+
+Y = generate_cointegrated_data(T=200, k=3, r=1, seed=42)
+print(f"Shape: {Y.shape}")  # (200, 3)</code></pre>
+                    </div>
+                </div>
+
+                <div class="api-method">
+                    <h4>dgp_bm(T, k=2, p=2, seed=None)</h4>
+                    <p>Bierens-Martins (2010) simulation design.</p>
+                </div>
+
+                <div class="api-method">
+                    <h4>dgp_js(T, k=3, seed=None)</h4>
+                    <p>Johansen-Swensen (2002) simulation design.</p>
+                </div>
+
+                <div class="api-method">
+                    <h4>simulate_critical_values(m, k, r, T, n_simulations=10000)</h4>
+                    <p>Monte Carlo simulation for critical values.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-icon">📈</span>
+                    <span class="logo-text">TVRCoint</span>
+                </div>
+                <p class="footer-author">
+                    Developed by <strong>Dr Merwan Roudane</strong>
+                </p>
+                <p class="footer-contact">
+                    <a href="mailto:merwanroudane920@gmail.com">merwanroudane920@gmail.com</a>
+                </p>
+                <p class="footer-copyright">
+                    © 2026 Dr Merwan Roudane. MIT License.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+
+    <style>
+        .api-header {
+            padding: 140px 0 60px;
+            background: linear-gradient(135deg, var(--primary-50) 0%, white 100%);
+            text-align: center;
+        }
+
+        .api-header h1 {
+            font-size: 2.5rem;
+            color: var(--gray-900);
+            margin-bottom: 8px;
+        }
+
+        .api-header p {
+            color: var(--gray-500);
+            font-size: 1.125rem;
+        }
+
+        .api-section {
+            padding: 60px 0;
+        }
+
+        .api-toc {
+            background: var(--gray-50);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 48px;
+        }
+
+        .api-toc h3 {
+            font-size: 1rem;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+
+        .api-toc ul {
+            list-style: none;
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .api-toc a {
+            color: var(--primary-600);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .api-toc a:hover {
+            text-decoration: underline;
+        }
+
+        .api-item {
+            margin-bottom: 64px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .api-item-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .api-item-header h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .api-badge {
+            padding: 4px 12px;
+            border-radius: var(--radius);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            background: var(--gray-100);
+            color: var(--gray-600);
+        }
+
+        .api-badge.primary {
+            background: var(--primary-100);
+            color: var(--primary-700);
+        }
+
+        .api-badge.secondary {
+            background: var(--accent-100);
+            color: var(--accent-500);
+        }
+
+        .api-badge.success {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .api-description {
+            color: var(--gray-600);
+            margin-bottom: 24px;
+            font-size: 1.0625rem;
+        }
+
+        .api-method {
+            background: var(--gray-50);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 24px;
+        }
+
+        .api-method h4 {
+            font-family: 'Source Code Pro', monospace;
+            font-size: 1rem;
+            color: var(--primary-700);
+            background: var(--primary-50);
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+        }
+
+        .api-method h5 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin: 24px 0 12px;
+        }
+
+        .api-method p {
+            color: var(--gray-600);
+            margin-bottom: 16px;
+        }
+
+        .param-table {
+            overflow-x: auto;
+            margin-bottom: 16px;
+        }
+
+        .param-table table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+        }
+
+        .param-table th,
+        .param-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .param-table th {
+            background: white;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .param-table td code {
+            background: var(--primary-50);
+            padding: 2px 6px;
+            border-radius: var(--radius-sm);
+            font-family: 'Source Code Pro', monospace;
+            color: var(--primary-700);
+        }
+
+        .returns-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .returns-list li {
+            padding: 8px 0;
+            color: var(--gray-600);
+        }
+
+        .returns-list code {
+            background: var(--primary-50);
+            padding: 2px 6px;
+            border-radius: var(--radius-sm);
+            font-family: 'Source Code Pro', monospace;
+            color: var(--primary-700);
+        }
+    </style>
+</body>
+
+</html>
